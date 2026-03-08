@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Holi Surprise</title>
+
+<style>
+
+body,html{
+margin:0;
+padding:0;
+overflow:hidden;
+background:black;
+font-family:sans-serif;
+color:white;
+text-align:center;
+}
+
+#darkOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+#centerText{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:38px;
+font-weight:bold;
+padding:20px;
+z-index:5;
+}
+
+#loading{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:28px;
+}
+
+/* COLOR BLAST */
+
+#colorBlast{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:120vw;
+height:120vh;
+background:radial-gradient(circle,
+rgba(255,0,100,0.9) 10%,
+rgba(255,200,0,0.85) 35%,
+rgba(0,150,255,0.85) 65%,
+rgba(0,255,150,0.85) 100%);
+border-radius:50%;
+z-index:3;
+opacity:0;
+}
+
+@keyframes throwEffect{
+0%{
+transform:translate(-50%,-50%) scale(0);
+opacity:0;
+}
+40%{
+opacity:1;
+}
+100%{
+transform:translate(-50%,-50%) scale(3);
+opacity:1;
+}
+}
+
+/* PHOTO */
+
+#finalPhoto{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.6);
+width:320px;
+max-width:85%;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,255,255,0.7);
+opacity:0;
+transition:all 1s ease;
+z-index:6;
+}
+
+#finalPhoto.show{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* GULAL PARTICLES */
+
+.particle{
+position:fixed;
+width:10px;
+height:10px;
+border-radius:50%;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+Verifying My Handsome Bokya...🥰
+</div>
+
+<div id="darkOverlay"></div>
+<div id="colorBlast"></div>
+<div id="centerText"></div>
+
+<img id="finalPhoto" src="photo.png" alt="Our Photo">
+
+<script>
+
+// Loading
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+startCountdown();
+},3000);
+
+
+// Countdown
+function startCountdown(){
+
+let text=document.getElementById("centerText");
+let count=3;
+
+text.innerHTML="Are You Ready? 😏<br>"+count;
+
+let interval=setInterval(()=>{
+
+count--;
+
+if(count>0){
+
+text.innerHTML="Are You Ready? 😏<br>"+count;
+
+}else{
+
+clearInterval(interval);
+
+text.innerHTML="💥";
+
+setTimeout(throwColor,800);
+
+}
+
+},1000);
+
+}
+
+
+// Color Blast
+function throwColor(){
+
+let blast=document.getElementById("colorBlast");
+
+blast.style.animation="throwEffect 1s forwards";
+
+if(navigator.vibrate){
+navigator.vibrate([300,100,300]);
+}
+
+setTimeout(()=>{
+showMessage();
+},1000);
+
+}
+
+
+// Show Message + Photo
+function showMessage(){
+
+let text=document.getElementById("centerText");
+
+text.innerHTML="HAPPY RANGPANCHAMI BOKYA 🔫❤️";
+
+setTimeout(()=>{
+document.getElementById("finalPhoto").classList.add("show");
+startGulal();
+},2000);
+
+}
+
+
+// Gulal Falling Animation
+function startGulal(){
+
+setInterval(()=>{
+
+let particle=document.createElement("div");
+particle.className="particle";
+
+let colors=["#ff0066","#ffcc00","#00ff99","#0096ff","#ff6600"];
+
+particle.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+particle.style.left=Math.random()*window.innerWidth+"px";
+
+particle.style.animationDuration=(Math.random()*2+2)+"s";
+
+document.body.appendChild(particle);
+
+setTimeout(()=>{
+particle.remove();
+},4000);
+
+},150);
+
+}
+
+</script>
+
+</body>
+</html>
